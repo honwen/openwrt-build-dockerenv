@@ -1,6 +1,6 @@
 ### Thanks
 
-- https://github.com/immortalwrt/immortalwrt/releases/tag/v24.10.6
+- https://github.com/immortalwrt/immortalwrt/releases/tag/v24.10.7
 
 ### Usage
 
