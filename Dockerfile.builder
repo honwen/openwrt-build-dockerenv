@@ -1,6 +1,8 @@
-FROM debian:bookworm
+FROM debian:trixie
 
-ENV CC=/usr/bin/clang
+# OpenWrt aliases gcc to the host CC. Clang delegates Ada to gcc, so GCC's
+# configure probe would recurse through that alias. Clang has no Ada frontend.
+ENV CC=/usr/bin/clang acx_cv_cc_gcc_supports_ada=no
 
 ARG TZ=Asia/Hong_Kong
 ARG USER=builder
@@ -8,8 +10,8 @@ ARG USER=builder
 ARG TOOLS0="curl wget ca-certificates net-tools procps zsh vim tree tmux 7zip locales"
 
 # https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem#debianubuntumint
-ARG TOOLS="sudo time git subversion build-essential clang python3-distutils python3-setuptools unzip cpio rsync gawk gettext swig flex file bison"
-ARG LIBS="zlib1g-dev libssl-dev libsnmp-dev liblzma-dev libpam0g-dev libncurses5-dev gcc-multilib g++-multilib"
+ARG TOOLS="sudo time git subversion build-essential clang python3-setuptools unzip cpio rsync gawk gettext swig flex file bison"
+ARG LIBS="zlib1g-dev libssl-dev libsnmp-dev liblzma-dev libpam0g-dev libncurses-dev gcc-multilib g++-multilib"
 
 RUN ln -sf bash /usr/bin/sh
 

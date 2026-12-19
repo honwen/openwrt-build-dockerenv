@@ -3,8 +3,7 @@
 # Copyright (C) 2017-2025 honwen.chan@gmail.com
 #
 
-[ ! -f /usr/bin/ip ] && ln -sf /sbin/ip /usr/bin/ip
-(opkg list-installed | grep -qF ip-full) && ln -sf /usr/sbin/ip /usr/bin/ip
+[ ! -e /usr/bin/ip ] && [ -x /sbin/ip ] && ln -sf /sbin/ip /usr/bin/ip
 
 [ -d /usr/share/vim ] && {
 	ln -s vimrc /usr/share/vim/defaults.vim
